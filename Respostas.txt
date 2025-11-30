@@ -1,0 +1,17 @@
+Questao 01:
+Desenvolvi 1 suíte de testes contendo os 6 cenários de teste
+
+Questao 02:
+São testes automatizados
+
+Questao 03:
+Estão no nível de Testes de API/Integração
+
+Questao 04:
+São testes funcionais
+
+Questao 05:
+Não. Estes testes são específicos da camada de API
+
+Questao 06:
+deve-se automatizar a execução dos testes via integração contínua (CI/CD), garantir independência entre os testes, configurar ambientes dedicados e implementar relatórios automáticos com execução periódica

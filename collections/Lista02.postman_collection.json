@@ -1,0 +1,357 @@
+{
+	"info": {
+		"_postman_id": "6083035e-708a-4a2a-bd4a-827dee9c5cd8",
+		"name": "Lista02",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39345557"
+	},
+	"item": [
+		{
+			"name": "Listar todos os posts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status code deve ser 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Response deve ser um array",
+							"pm.test(\"Response is JSON array\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(Array.isArray(response)).to.be.true;",
+							"});",
+							"",
+							"// Array não deve estar vazio",
+							"pm.test(\"Array is not empty\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.length).to.be.above(0);",
+							"});",
+							"",
+							"// Cada item deve ter estrutura correta",
+							"pm.test(\"Each post has correct structure\", function () {",
+							"    const response = pm.response.json();",
+							"    response.forEach(post => {",
+							"        pm.expect(post).to.have.property('id');",
+							"        pm.expect(post).to.have.property('title');",
+							"        pm.expect(post).to.have.property('body');",
+							"        pm.expect(post).to.have.property('userId');",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/posts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar post específico",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status code deve ser 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Deve retornar o post com ID 1",
+							"pm.test(\"Returns post with ID 1\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.id).to.equal(1);",
+							"});",
+							"",
+							"// Verificar estrutura completa",
+							"pm.test(\"Post has all required fields\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response).to.have.all.keys('id', 'title', 'body', 'userId');",
+							"});",
+							"",
+							"// Validar tipos de dados",
+							"pm.test(\"Data types are correct\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.id).to.be.a('number');",
+							"    pm.expect(response.title).to.be.a('string');",
+							"    pm.expect(response.body).to.be.a('string');",
+							"    pm.expect(response.userId).to.be.a('number');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/posts/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Criar novo post",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status code deve ser 201 (Created)",
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"// Deve retornar o ID do novo post",
+							"pm.test(\"Returns new post ID\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response).to.have.property('id');",
+							"    pm.expect(response.id).to.be.a('number');",
+							"});",
+							"",
+							"// Deve conter os dados enviados",
+							"pm.test(\"Contains submitted data\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.title).to.equal(\"Novo Post de Teste\");",
+							"    pm.expect(response.body).to.equal(\"Conteúdo do novo post criado via teste\");",
+							"    pm.expect(response.userId).to.equal(1);",
+							"});",
+							"",
+							"// Response time deve ser razoável",
+							"pm.test(\"Response time is acceptable\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Novo Post de Teste\",\n    \"body\": \"Conteúdo do novo post criado via teste\",\n    \"userId\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/posts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar post existente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status code deve ser 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Deve retornar dados atualizados",
+							"pm.test(\"Returns updated data\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.title).to.equal(\"Post Atualizado\");",
+							"    pm.expect(response.body).to.equal(\"Conteúdo atualizado via teste PUT\");",
+							"});",
+							"",
+							"// ID deve permanecer o mesmo",
+							"pm.test(\"ID remains unchanged\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response.id).to.equal(1);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1,\n    \"title\": \"Post Atualizado\",\n    \"body\": \"Conteúdo atualizado via teste PUT\",\n    \"userId\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/posts/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar post inexistente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Status code deve ser 404 (Not Found)",
+							"pm.test(\"Status code is 404 for non-existent post\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"// Response body deve estar vazio",
+							"pm.test(\"Response body is empty\", function () {",
+							"    pm.expect(pm.response.text()).to.be.empty;",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1,\n    \"title\": \"Post Atualizado\",\n    \"body\": \"Conteúdo atualizado via teste PUT\",\n    \"userId\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/posts/999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts",
+						"999"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Criar post com dados inválidos",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// API pode retornar 400, 422 ou 201 ",
+							"pm.test(\"API handles invalid data consistently\", function () {",
+							"    const status = pm.response.code;",
+							"    pm.expect([201, 400, 422]).to.include(status);",
+							"});",
+							"",
+							"// Se retornar sucesso, validar que processou os dados inválidos",
+							"if (pm.response.code === 201) {",
+							"    pm.test(\"Even with invalid data, returns structured response\", function () {",
+							"        const response = pm.response.json();",
+							"        pm.expect(response).to.be.an('object');",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"\",\n    \"body\": null,\n    \"userId\": \"invalid\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/posts",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
